@@ -31,6 +31,9 @@ final class WriteApiRateLimitTest extends TestCase
         $this->assertTrue($attribute->exposeHeaders);
     }
 
+    /**
+     * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     */
     #[Test]
     #[TestWith([true, false])]
     #[TestWith([false, true])]
