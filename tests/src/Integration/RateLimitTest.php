@@ -111,6 +111,21 @@ final class RateLimitTest extends WebTestCase
     }
 
     /**
+     * Admins are exempt: their requests consume no token, so they carry no rate limit headers.
+     */
+    #[Test]
+    public function adminsAreNotRateLimited(): void
+    {
+        $client = self::createClient();
+
+        $this->authenticatedRequest($client, 'admin', 'POST', '/istration/action/update/labels');
+
+        $this->assertResponseStatusCodeSame(202);
+        $this->assertResponseNotHasHeader('X-RateLimit-Limit');
+        $this->assertResponseNotHasHeader('X-RateLimit-Remaining');
+    }
+
+    /**
      * Returns a LimiterInterface instance scoped to the shared write-endpoint key.
      * Must be called after self::createClient() so the kernel is already booted.
      */

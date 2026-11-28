@@ -8,6 +8,7 @@ use App\Attribute\WriteApiRateLimit;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
@@ -28,7 +29,24 @@ final class WriteApiRateLimitTest extends TestCase
         $this->assertSame(1, $attribute->tokens);
         $this->assertSame([], $attribute->methods);
         $this->assertTrue($attribute->exposeHeaders);
-        $this->assertTrue($attribute->if);
+    }
+
+    #[Test]
+    #[TestWith([true, false])]
+    #[TestWith([false, true])]
+    public function adminsAreExempt(bool $isAdmin, bool $expected): void
+    {
+        $condition = new WriteApiRateLimit()->if;
+        $this->assertInstanceOf(Expression::class, $condition);
+
+        $expressionLanguage = new ExpressionLanguage();
+        $expressionLanguage->register(
+            'is_granted',
+            static fn (): string => '',
+            static fn (array $variables, string $role): bool => $isAdmin && 'ROLE_ADMIN' === $role,
+        );
+
+        $this->assertSame($expected, $expressionLanguage->evaluate($condition));
     }
 
     #[Test]
