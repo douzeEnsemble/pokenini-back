@@ -36,19 +36,6 @@ final class RateLimitTest extends WebTestCase
      */
     private const string RATE_LIMITER_KEY = 'Bearer this-is-the-trainer-token';
 
-    private ?LimiterInterface $limiter = null;
-
-    #[\Override]
-    protected function tearDown(): void
-    {
-        // Reset after each test so exhausted state does not leak into subsequent tests
-        // that call write endpoints (they all share the same bucket).
-        $this->limiter?->reset();
-        $this->limiter = null;
-
-        parent::tearDown();
-    }
-
     /**
      * A first write request below the limit is accepted: the listener lets it
      * through and the controller returns a non-429 response.
@@ -57,10 +44,6 @@ final class RateLimitTest extends WebTestCase
     public function writeRequestBelowLimitIsAccepted(): void
     {
         $client = self::createClient();
-
-        // Reset before the test so leftover state from failed runs does not bleed in.
-        $this->limiter = $this->getWriteApiLimiter();
-        $this->limiter->reset();
 
         $this->authenticatedRequest(
             $client,
@@ -75,8 +58,8 @@ final class RateLimitTest extends WebTestCase
 
         // Rate limiter fired and accepted the request — must not be 429.
         $this->assertResponseStatusCodeSame(200);
-        $this->assertResponseHeaderSame('X-RateLimit-Limit', '10000');
-        $this->assertResponseHeaderSame('X-RateLimit-Remaining', '9999');
+        $this->assertResponseHeaderSame('X-RateLimit-Limit', '60');
+        $this->assertResponseHeaderSame('X-RateLimit-Remaining', '59');
         $this->assertResponseHasHeader('X-RateLimit-Reset');
     }
 
@@ -95,14 +78,9 @@ final class RateLimitTest extends WebTestCase
     {
         $client = self::createClient();
 
-        // Reset before the test so leftover state from failed runs does not bleed in.
-        $this->limiter = $this->getWriteApiLimiter();
-        $this->limiter->reset();
-
-        // Exhaust all 10 000 test-env tokens (limit set by when@test block).
-        // SlidingWindowLimiter::reserve() throws if $tokens > $this->limit, so
-        // we stay exactly at the configured limit.
-        $this->limiter->consume(10000);
+        // Exhaust the whole bucket. SlidingWindowLimiter::reserve() throws if $tokens > $this->limit,
+        // so we stay exactly at the configured limit. The state is cleared when the test ends.
+        $this->getWriteApiLimiter()->consume(60);
 
         // The very next request must be rejected with 429 by the listener.
         $this->authenticatedRequest(
