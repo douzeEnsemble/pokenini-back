@@ -41,7 +41,7 @@ make psalm
 make deptrac
 make phpcsfixer
 
-# Measures (requires Xdebug coverage mode)
+# Measures (coverage measured by PCOV)
 make coverage        # PHPUnit coverage — must reach 100%
 make infection       # Mutation testing — must reach 100% MSI
 ```
