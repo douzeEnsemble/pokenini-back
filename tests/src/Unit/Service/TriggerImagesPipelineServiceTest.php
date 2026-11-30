@@ -53,9 +53,9 @@ final class TriggerImagesPipelineServiceTest extends TestCase
     #[Test]
     public function registrationFailureIsLoggedButDoesNotThrow(): void
     {
-        $githubActionsApiService = $this->createMock(GithubActionsApiService::class);
+        $githubActionsApiService = $this->createStub(GithubActionsApiService::class);
 
-        $imagePipelineApiService = $this->createMock(ImagePipelineApiService::class);
+        $imagePipelineApiService = $this->createStub(ImagePipelineApiService::class);
         $imagePipelineApiService
             ->method('create')
             ->willThrowException(new \RuntimeException('pokenini-api unreachable'))

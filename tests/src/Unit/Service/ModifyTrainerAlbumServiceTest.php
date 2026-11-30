@@ -69,10 +69,10 @@ final class ModifyTrainerAlbumServiceTest extends TestCase
     #[Test]
     public function modifyAlbumInvalidatesOnlyTheOriginWhenNothingElseChanged(): void
     {
-        $userTokenService = $this->createMock(UserTokenService::class);
+        $userTokenService = $this->createStub(UserTokenService::class);
         $userTokenService->method('getLoggedUserToken')->willReturn('8800088');
 
-        $modifyAlbumService = $this->createMock(ModifyAlbumApiService::class);
+        $modifyAlbumService = $this->createStub(ModifyAlbumApiService::class);
         $modifyAlbumService->method('modify')->willReturn(['douze']);
 
         $albumsCacheInvalidatorService = $this->createMock(AlbumsCacheInvalidatorService::class);

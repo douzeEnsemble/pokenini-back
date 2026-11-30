@@ -24,7 +24,7 @@ final class GithubQueryApiServiceTest extends TestCase
     #[Test]
     public function findWorkflowRunByDisplayTitleFindsMatch(): void
     {
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('toArray')->willReturn([
             'workflow_runs' => [
                 [
@@ -64,7 +64,7 @@ final class GithubQueryApiServiceTest extends TestCase
             ->willReturn($response)
         ;
 
-        $service = new GithubQueryApiService($this->createMock(LoggerInterface::class), $client, 'secret-token');
+        $service = new GithubQueryApiService($this->createStub(LoggerInterface::class), $client, 'secret-token');
 
         $run = $service->findWorkflowRunByDisplayTitle('douzeensemble/pokenini-icon', 'update-images.yml', 'Update images (corr-123)');
 
@@ -80,13 +80,13 @@ final class GithubQueryApiServiceTest extends TestCase
     #[Test]
     public function findWorkflowRunByDisplayTitleReturnsNullWhenNoMatch(): void
     {
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('toArray')->willReturn(['workflow_runs' => []]);
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
-        $service = new GithubQueryApiService($this->createMock(LoggerInterface::class), $client, 'secret-token');
+        $service = new GithubQueryApiService($this->createStub(LoggerInterface::class), $client, 'secret-token');
 
         $this->assertNull($service->findWorkflowRunByDisplayTitle('douzeensemble/pokenini-icon', 'update-images.yml', 'Update images (corr-123)'));
     }
@@ -94,7 +94,7 @@ final class GithubQueryApiServiceTest extends TestCase
     #[Test]
     public function findWorkflowRunByHeadShaFindsMatch(): void
     {
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('toArray')->willReturn([
             'workflow_runs' => [
                 [
@@ -118,7 +118,7 @@ final class GithubQueryApiServiceTest extends TestCase
             ->willReturn($response)
         ;
 
-        $service = new GithubQueryApiService($this->createMock(LoggerInterface::class), $client, 'secret-token');
+        $service = new GithubQueryApiService($this->createStub(LoggerInterface::class), $client, 'secret-token');
 
         $run = $service->findWorkflowRunByHeadSha('douzeensemble/pokenini-icon', 'publish-images-to-resources.yml', 'merge-sha');
 
@@ -134,7 +134,7 @@ final class GithubQueryApiServiceTest extends TestCase
     #[Test]
     public function findPullRequestByBranchFindsMatch(): void
     {
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('toArray')->willReturn([
             [
                 'number' => 7,
@@ -156,7 +156,7 @@ final class GithubQueryApiServiceTest extends TestCase
             ->willReturn($response)
         ;
 
-        $service = new GithubQueryApiService($this->createMock(LoggerInterface::class), $client, 'secret-token');
+        $service = new GithubQueryApiService($this->createStub(LoggerInterface::class), $client, 'secret-token');
 
         $pullRequest = $service->findPullRequestByBranch('douzeensemble/pokenini-icon', 'update-images-2');
 
@@ -176,7 +176,7 @@ final class GithubQueryApiServiceTest extends TestCase
         // array is typed `mixed` - feed deliberately mismatched scalar types
         // here to prove mapRun()'s casts actually convert them, rather than
         // just passing through values that already happened to match.
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('toArray')->willReturn([
             'workflow_runs' => [
                 [
@@ -189,10 +189,10 @@ final class GithubQueryApiServiceTest extends TestCase
             ],
         ]);
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
-        $service = new GithubQueryApiService($this->createMock(LoggerInterface::class), $client, 'secret-token');
+        $service = new GithubQueryApiService($this->createStub(LoggerInterface::class), $client, 'secret-token');
 
         $run = $service->findWorkflowRunByHeadSha('douzeensemble/pokenini-icon', 'publish-images-to-resources.yml', 'sha');
 
@@ -212,7 +212,7 @@ final class GithubQueryApiServiceTest extends TestCase
         // deliberately mismatched raw types prove mapPullRequest()'s casts
         // (and the 'state' passthrough branch) actually convert, not just
         // pass through already-correctly-typed values.
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('toArray')->willReturn([
             [
                 'number' => '42',
@@ -223,10 +223,10 @@ final class GithubQueryApiServiceTest extends TestCase
             ],
         ]);
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
-        $service = new GithubQueryApiService($this->createMock(LoggerInterface::class), $client, 'secret-token');
+        $service = new GithubQueryApiService($this->createStub(LoggerInterface::class), $client, 'secret-token');
 
         $pullRequest = $service->findPullRequestByBranch('douzeensemble/pokenini-icon', 'update-images-2');
 
@@ -245,7 +245,7 @@ final class GithubQueryApiServiceTest extends TestCase
         // testFindPullRequestByBranchCastsMismatchedRawTypes leaves merged_at
         // null, which never exercises (string) $mergedAt's cast - cover that
         // branch here with a non-null, mismatched-type value.
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('toArray')->willReturn([
             [
                 'number' => 1,
@@ -256,10 +256,10 @@ final class GithubQueryApiServiceTest extends TestCase
             ],
         ]);
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
-        $service = new GithubQueryApiService($this->createMock(LoggerInterface::class), $client, 'secret-token');
+        $service = new GithubQueryApiService($this->createStub(LoggerInterface::class), $client, 'secret-token');
 
         $pullRequest = $service->findPullRequestByBranch('douzeensemble/pokenini-icon', 'update-images-2');
 
@@ -269,13 +269,13 @@ final class GithubQueryApiServiceTest extends TestCase
     #[Test]
     public function findPullRequestByBranchReturnsNullWhenNoMatch(): void
     {
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('toArray')->willReturn([]);
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
-        $service = new GithubQueryApiService($this->createMock(LoggerInterface::class), $client, 'secret-token');
+        $service = new GithubQueryApiService($this->createStub(LoggerInterface::class), $client, 'secret-token');
 
         $this->assertNull($service->findPullRequestByBranch('douzeensemble/pokenini-icon', 'update-images-2'));
     }

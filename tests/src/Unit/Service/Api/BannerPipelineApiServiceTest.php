@@ -26,7 +26,7 @@ final class BannerPipelineApiServiceTest extends TestCase
     #[Test]
     public function create(): void
     {
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('getContent')->willReturn('');
         $response->method('getStatusCode')->willReturn(201);
 
@@ -48,7 +48,7 @@ final class BannerPipelineApiServiceTest extends TestCase
     #[Test]
     public function updateFields(): void
     {
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('getContent')->willReturn('');
         $response->method('getStatusCode')->willReturn(200);
 
@@ -70,11 +70,11 @@ final class BannerPipelineApiServiceTest extends TestCase
     #[Test]
     public function getLatestReturnsDecodedBody(): void
     {
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $response->method('getContent')->willReturn('{"correlation_id":"corr-1","workflow_a_run_id":null}');
         $response->method('getStatusCode')->willReturn(200);
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
         $result = $this->getService($client)->getLatest();
@@ -98,7 +98,7 @@ final class BannerPipelineApiServiceTest extends TestCase
             ->willThrowException($exception)
         ;
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
         $this->assertNull($this->getService($client)->getLatest());
@@ -107,9 +107,9 @@ final class BannerPipelineApiServiceTest extends TestCase
     #[Test]
     public function createFailsOnTransportError(): void
     {
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willThrowException(
-            $this->createMock(TransportException::class)
+            $this->createStub(TransportException::class)
         );
 
         $this->expectException(ModifyFailedException::class);
@@ -120,9 +120,9 @@ final class BannerPipelineApiServiceTest extends TestCase
     #[Test]
     public function updateFieldsFailsOnTransportError(): void
     {
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willThrowException(
-            $this->createMock(TransportException::class)
+            $this->createStub(TransportException::class)
         );
 
         $this->expectException(ModifyFailedException::class);
@@ -146,7 +146,7 @@ final class BannerPipelineApiServiceTest extends TestCase
             ->willThrowException($exception)
         ;
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
         $this->expectException(ModifyFailedException::class);
@@ -157,9 +157,9 @@ final class BannerPipelineApiServiceTest extends TestCase
     #[Test]
     public function getLatestFailsOnTransportError(): void
     {
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willThrowException(
-            $this->createMock(TransportException::class)
+            $this->createStub(TransportException::class)
         );
 
         $this->expectException(ModifyFailedException::class);
@@ -172,7 +172,7 @@ final class BannerPipelineApiServiceTest extends TestCase
         $cache = new TagAwareAdapter(new ArrayAdapter(), new ArrayAdapter());
 
         return new BannerPipelineApiService(
-            $this->createMock(LoggerInterface::class),
+            $this->createStub(LoggerInterface::class),
             $client,
             'https://api.domain',
             './resources/certificates/cacert.pem',

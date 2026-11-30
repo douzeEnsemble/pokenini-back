@@ -131,9 +131,9 @@ final class AdminActionUpdateControllerTest extends TestCase
         ;
 
         $controller = new AdminActionUpdateController(
-            $this->createMock(CacheInvalidatorService::class),
+            $this->createStub(CacheInvalidatorService::class),
             $adminActionService,
-            $this->createMock(LoggerInterface::class),
+            $this->createStub(LoggerInterface::class),
             $catalog
         );
         $controller->setContainer(new Container());
