@@ -20,10 +20,10 @@ final class ImagePipelineStatusServiceTest extends TestCase
     #[Test]
     public function returnsNullWhenNoRunExists(): void
     {
-        $imagePipelineApiService = $this->createMock(ImagePipelineApiService::class);
+        $imagePipelineApiService = $this->createStub(ImagePipelineApiService::class);
         $imagePipelineApiService->method('getLatest')->willReturn(null);
 
-        $service = $this->getService($imagePipelineApiService, $this->createMock(GithubQueryApiService::class));
+        $service = $this->getService($imagePipelineApiService, $this->createStub(GithubQueryApiService::class));
 
         $this->assertNull($service->getStatus(refresh: false));
     }
@@ -215,7 +215,7 @@ final class ImagePipelineStatusServiceTest extends TestCase
         $imagePipelineApiService->method('getLatest')->willReturn($latest);
         $imagePipelineApiService->expects($this->never())->method('updateFields');
 
-        $githubQueryApiService = $this->createMock(GithubQueryApiService::class);
+        $githubQueryApiService = $this->createStub(GithubQueryApiService::class);
         $githubQueryApiService->method('findWorkflowRunByDisplayTitle')->willReturn(null);
 
         $service = $this->getService($imagePipelineApiService, $githubQueryApiService);
@@ -299,7 +299,7 @@ final class ImagePipelineStatusServiceTest extends TestCase
             ])
         ;
 
-        $githubQueryApiService = $this->createMock(GithubQueryApiService::class);
+        $githubQueryApiService = $this->createStub(GithubQueryApiService::class);
         $githubQueryApiService
             ->method('findPullRequestByBranch')
             ->willReturn([
@@ -332,7 +332,7 @@ final class ImagePipelineStatusServiceTest extends TestCase
         $imagePipelineApiService->method('getLatest')->willReturn($latest);
         $imagePipelineApiService->expects($this->never())->method('updateFields');
 
-        $githubQueryApiService = $this->createMock(GithubQueryApiService::class);
+        $githubQueryApiService = $this->createStub(GithubQueryApiService::class);
         $githubQueryApiService->method('findPullRequestByBranch')->willReturn(null);
 
         $service = $this->getService($imagePipelineApiService, $githubQueryApiService);
@@ -404,7 +404,7 @@ final class ImagePipelineStatusServiceTest extends TestCase
         $imagePipelineApiService->method('getLatest')->willReturn($latest);
         $imagePipelineApiService->expects($this->never())->method('updateFields');
 
-        $githubQueryApiService = $this->createMock(GithubQueryApiService::class);
+        $githubQueryApiService = $this->createStub(GithubQueryApiService::class);
         $githubQueryApiService->method('findWorkflowRunByHeadSha')->willReturn(null);
 
         $service = $this->getService($imagePipelineApiService, $githubQueryApiService);
@@ -477,7 +477,7 @@ final class ImagePipelineStatusServiceTest extends TestCase
         $imagePipelineApiService->method('getLatest')->willReturn($latest);
         $imagePipelineApiService->expects($this->never())->method('updateFields');
 
-        $githubQueryApiService = $this->createMock(GithubQueryApiService::class);
+        $githubQueryApiService = $this->createStub(GithubQueryApiService::class);
         $githubQueryApiService->method('findPullRequestByBranch')->willReturn(null);
 
         $service = $this->getService($imagePipelineApiService, $githubQueryApiService);

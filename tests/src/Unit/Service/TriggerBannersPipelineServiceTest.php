@@ -53,9 +53,9 @@ final class TriggerBannersPipelineServiceTest extends TestCase
     #[Test]
     public function registrationFailureIsLoggedButDoesNotThrow(): void
     {
-        $bannerGithubActionsApiService = $this->createMock(GithubActionsApiService::class);
+        $bannerGithubActionsApiService = $this->createStub(GithubActionsApiService::class);
 
-        $bannerPipelineApiService = $this->createMock(BannerPipelineApiService::class);
+        $bannerPipelineApiService = $this->createStub(BannerPipelineApiService::class);
         $bannerPipelineApiService
             ->method('create')
             ->willThrowException(new \RuntimeException('pokenini-api unreachable'))

@@ -20,10 +20,10 @@ final class BannerPipelineStatusServiceTest extends TestCase
     #[Test]
     public function returnsNullWhenNoRunExists(): void
     {
-        $bannerPipelineApiService = $this->createMock(BannerPipelineApiService::class);
+        $bannerPipelineApiService = $this->createStub(BannerPipelineApiService::class);
         $bannerPipelineApiService->method('getLatest')->willReturn(null);
 
-        $service = $this->getService($bannerPipelineApiService, $this->createMock(GithubQueryApiService::class));
+        $service = $this->getService($bannerPipelineApiService, $this->createStub(GithubQueryApiService::class));
 
         $this->assertNull($service->getStatus(refresh: false));
     }
@@ -282,7 +282,7 @@ final class BannerPipelineStatusServiceTest extends TestCase
         $bannerPipelineApiService->method('getLatest')->willReturn($latest);
         $bannerPipelineApiService->expects($this->never())->method('updateFields');
 
-        $githubQueryApiService = $this->createMock(GithubQueryApiService::class);
+        $githubQueryApiService = $this->createStub(GithubQueryApiService::class);
         $githubQueryApiService->method('findWorkflowRunByDisplayTitle')->willReturn(null);
 
         $service = $this->getService($bannerPipelineApiService, $githubQueryApiService);
@@ -306,7 +306,7 @@ final class BannerPipelineStatusServiceTest extends TestCase
         $bannerPipelineApiService->method('getLatest')->willReturn($latest);
         $bannerPipelineApiService->expects($this->never())->method('updateFields');
 
-        $githubQueryApiService = $this->createMock(GithubQueryApiService::class);
+        $githubQueryApiService = $this->createStub(GithubQueryApiService::class);
         $githubQueryApiService->method('findPullRequestByBranch')->willReturn(null);
 
         $service = $this->getService($bannerPipelineApiService, $githubQueryApiService);
@@ -330,7 +330,7 @@ final class BannerPipelineStatusServiceTest extends TestCase
         $bannerPipelineApiService->method('getLatest')->willReturn($latest);
         $bannerPipelineApiService->expects($this->never())->method('updateFields');
 
-        $githubQueryApiService = $this->createMock(GithubQueryApiService::class);
+        $githubQueryApiService = $this->createStub(GithubQueryApiService::class);
         $githubQueryApiService->method('findWorkflowRunByHeadSha')->willReturn(null);
 
         $service = $this->getService($bannerPipelineApiService, $githubQueryApiService);
@@ -354,7 +354,7 @@ final class BannerPipelineStatusServiceTest extends TestCase
         $bannerPipelineApiService->method('getLatest')->willReturn($latest);
         $bannerPipelineApiService->expects($this->never())->method('updateFields');
 
-        $githubQueryApiService = $this->createMock(GithubQueryApiService::class);
+        $githubQueryApiService = $this->createStub(GithubQueryApiService::class);
         $githubQueryApiService->method('findPullRequestByBranch')->willReturn(null);
 
         $service = $this->getService($bannerPipelineApiService, $githubQueryApiService);

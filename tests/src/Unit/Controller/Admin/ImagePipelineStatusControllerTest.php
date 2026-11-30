@@ -88,7 +88,7 @@ final class ImagePipelineStatusControllerTest extends TestCase
     #[Test]
     public function runningAndFailedStates(): void
     {
-        $service = $this->createMock(ImagePipelineStatusService::class);
+        $service = $this->createStub(ImagePipelineStatusService::class);
         $service->method('getStatus')->willReturn([
             'correlation_id' => 'corr-1',
             'workflow_a_status' => 'in_progress',
@@ -122,7 +122,7 @@ final class ImagePipelineStatusControllerTest extends TestCase
     #[Test]
     public function doneAndPrPassthroughStates(): void
     {
-        $service = $this->createMock(ImagePipelineStatusService::class);
+        $service = $this->createStub(ImagePipelineStatusService::class);
         $service->method('getStatus')->willReturn([
             'correlation_id' => 'corr-1',
             'workflow_a_status' => 'completed',

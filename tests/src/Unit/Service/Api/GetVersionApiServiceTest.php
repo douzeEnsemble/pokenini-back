@@ -61,7 +61,7 @@ final class GetVersionApiServiceTest extends TestCase
         $response = $this->createStub(ResponseInterface::class);
         $response->method('getContent')->willReturn('{"version":"1.2.12","updated_at":null}');
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
         $result = $this->getService($client)->get();
@@ -73,9 +73,9 @@ final class GetVersionApiServiceTest extends TestCase
     #[Test]
     public function getReturnsNullFieldsOnTransportError(): void
     {
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willThrowException(
-            $this->createMock(TransportException::class)
+            $this->createStub(TransportException::class)
         );
 
         $result = $this->getService($client)->get();
@@ -101,7 +101,7 @@ final class GetVersionApiServiceTest extends TestCase
             ->willThrowException($exception)
         ;
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
         $result = $this->getService($client)->get();
@@ -117,7 +117,7 @@ final class GetVersionApiServiceTest extends TestCase
         $response = $this->createStub(ResponseInterface::class);
         $response->method('getContent')->willReturn('not json');
 
-        $client = $this->createMock(HttpClientInterface::class);
+        $client = $this->createStub(HttpClientInterface::class);
         $client->method('request')->willReturn($response);
 
         $result = $this->getService($client)->get();

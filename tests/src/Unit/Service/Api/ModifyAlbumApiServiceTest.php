@@ -90,11 +90,11 @@ final class ModifyAlbumApiServiceTest extends TestCase
         ;
 
         $service = new ModifyAlbumApiService(
-            $this->createMock(LoggerInterface::class),
+            $this->createStub(LoggerInterface::class),
             $client,
             'https://api.local',
             '/path/to/cafile',
-            $this->createMock(TagAwareCacheInterface::class),
+            $this->createStub(TagAwareCacheInterface::class),
             'login',
             'password',
         );
@@ -109,11 +109,11 @@ final class ModifyAlbumApiServiceTest extends TestCase
     public function modifyRejectsAnInvalidHttpMethod(): void
     {
         $service = new ModifyAlbumApiService(
-            $this->createMock(LoggerInterface::class),
-            $this->createMock(HttpClientInterface::class),
+            $this->createStub(LoggerInterface::class),
+            $this->createStub(HttpClientInterface::class),
             'https://api.local',
             '/path/to/cafile',
-            $this->createMock(TagAwareCacheInterface::class),
+            $this->createStub(TagAwareCacheInterface::class),
             'login',
             'password',
         );

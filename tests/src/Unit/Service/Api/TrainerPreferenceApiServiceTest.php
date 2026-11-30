@@ -64,11 +64,11 @@ final class TrainerPreferenceApiServiceTest extends TestCase
     private function service(HttpClientInterface $client): TrainerPreferenceApiService
     {
         return new TrainerPreferenceApiService(
-            $this->createMock(LoggerInterface::class),
+            $this->createStub(LoggerInterface::class),
             $client,
             'https://api.local',
             '/path/to/cafile',
-            $this->createMock(TagAwareCacheInterface::class),
+            $this->createStub(TagAwareCacheInterface::class),
             'login',
             'password',
         );

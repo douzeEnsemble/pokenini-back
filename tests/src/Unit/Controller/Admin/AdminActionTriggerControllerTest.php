@@ -65,7 +65,7 @@ final class AdminActionTriggerControllerTest extends TestCase
             ->willThrowException(new \RuntimeException('Aouch'))
         ;
 
-        $triggerBannersPipelineService = $this->createMock(TriggerBannersPipelineService::class);
+        $triggerBannersPipelineService = $this->createStub(TriggerBannersPipelineService::class);
 
         $logger = $this->createMock(LoggerInterface::class);
         $logger
@@ -101,7 +101,7 @@ final class AdminActionTriggerControllerTest extends TestCase
             ->willThrowException(new \InvalidArgumentException('Aouch'))
         ;
 
-        $triggerBannersPipelineService = $this->createMock(TriggerBannersPipelineService::class);
+        $triggerBannersPipelineService = $this->createStub(TriggerBannersPipelineService::class);
 
         $logger = $this->createMock(LoggerInterface::class);
         $logger
@@ -167,7 +167,7 @@ final class AdminActionTriggerControllerTest extends TestCase
     #[Test]
     public function failBannerTriggerLogs(): void
     {
-        $triggerImagesPipelineService = $this->createMock(TriggerImagesPipelineService::class);
+        $triggerImagesPipelineService = $this->createStub(TriggerImagesPipelineService::class);
 
         $triggerBannersPipelineService = $this->createMock(TriggerBannersPipelineService::class);
         $triggerBannersPipelineService

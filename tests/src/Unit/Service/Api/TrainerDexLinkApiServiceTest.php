@@ -85,11 +85,11 @@ final class TrainerDexLinkApiServiceTest extends TestCase
     private function service(HttpClientInterface $client): TrainerDexLinkApiService
     {
         return new TrainerDexLinkApiService(
-            $this->createMock(LoggerInterface::class),
+            $this->createStub(LoggerInterface::class),
             $client,
             'https://api.local',
             '/path/to/cafile',
-            $this->createMock(TagAwareCacheInterface::class),
+            $this->createStub(TagAwareCacheInterface::class),
             'login',
             'password',
         );
