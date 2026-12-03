@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ce33e38f18a123b95c3a357de162cea8",
+    "content-hash": "fe226070dbefb035eb34d6120375ab45",
     "packages": [
         {
             "name": "composer/ca-bundle",
@@ -205,16 +205,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "8.6.1",
+            "version": "8.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "5ce735a0c60d27cf1ad683d8c644119a228bcad7"
+                "reference": "d55f64afcb060d98a911f6c078e87059092f2aea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/5ce735a0c60d27cf1ad683d8c644119a228bcad7",
-                "reference": "5ce735a0c60d27cf1ad683d8c644119a228bcad7",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/d55f64afcb060d98a911f6c078e87059092f2aea",
+                "reference": "d55f64afcb060d98a911f6c078e87059092f2aea",
                 "shasum": ""
             },
             "require": {
@@ -312,7 +312,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/8.6.1"
+                "source": "https://github.com/guzzle/guzzle/tree/8.6.2"
             },
             "funding": [
                 {
@@ -328,8 +328,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-01T16:51:01+00:00",
-            "published-time": "2026-12-01T16:52:17+00:00"
+            "time": "2026-12-01T23:28:28+00:00",
+            "published-time": "2026-12-01T23:29:44+00:00"
         },
         {
             "name": "guzzlehttp/promises",
