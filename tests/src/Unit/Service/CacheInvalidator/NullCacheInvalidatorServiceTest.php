@@ -6,6 +6,7 @@ namespace App\Tests\Unit\Service\CacheInvalidator;
 
 use App\Service\CacheInvalidator\NullCacheInvalidatorService;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -24,10 +25,9 @@ final class NullCacheInvalidatorServiceTest extends TestCase
     }
 
     #[Test]
+    #[DoesNotPerformAssertions]
     public function invalidateDoesNothing(): void
     {
-        $this->expectNotToPerformAssertions();
-
         $service = new NullCacheInvalidatorService();
         $service->invalidate();
     }
