@@ -9,7 +9,7 @@
         "ext-intl": "*",
         "ext-zip": "*",
         "firebase/php-jwt": "^7.3.0",
-        "guzzlehttp/guzzle": "^8.7.0",
+        "guzzlehttp/guzzle": "^8.8.0",
         "knpuniversity/oauth2-client-bundle": "^2.20.3",
         "league/oauth2-google": "^5.0.0",
         "nelmio/security-bundle": "^3.9.1",
