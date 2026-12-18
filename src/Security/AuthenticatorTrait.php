@@ -52,13 +52,13 @@ trait AuthenticatorTrait
         $listCollectors = explode(',', $this->listCollector);
         $listCollectors = array_map(fn ($value) => trim($value), $listCollectors);
 
-        if (in_array($user->getUserIdentifier(), $listAdmins)) {
+        if (in_array($user->getUserIdentifier(), $listAdmins, true)) {
             $user->addAdminRole();
         }
-        if (in_array($user->getUserIdentifier(), $listCollectors)) {
+        if (in_array($user->getUserIdentifier(), $listCollectors, true)) {
             $user->addCollectorRole();
         }
-        if (!$this->isInvitationRequired || in_array($user->getUserIdentifier(), $listTrainers)) {
+        if (!$this->isInvitationRequired || in_array($user->getUserIdentifier(), $listTrainers, true)) {
             $user->addTrainerRole();
         }
 
