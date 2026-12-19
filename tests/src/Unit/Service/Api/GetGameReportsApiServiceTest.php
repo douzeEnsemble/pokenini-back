@@ -22,6 +22,12 @@ final class GetGameReportsApiServiceTest extends TestCase
 {
     private TagAwareAdapter $cache;
 
+    #[\Override]
+    protected function setUp(): void
+    {
+        $this->cache = new TagAwareAdapter(new ArrayAdapter(), new ArrayAdapter());
+    }
+
     #[Test]
     public function get(): void
     {
@@ -80,8 +86,6 @@ final class GetGameReportsApiServiceTest extends TestCase
             )
             ->willReturn($response)
         ;
-
-        $this->cache = new TagAwareAdapter(new ArrayAdapter(), new ArrayAdapter());
 
         return new GetGameReportsApiService(
             $this->createStub(LoggerInterface::class),
