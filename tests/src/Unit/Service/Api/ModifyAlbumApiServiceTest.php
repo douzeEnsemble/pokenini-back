@@ -24,6 +24,13 @@ final class ModifyAlbumApiServiceTest extends TestCase
     private ArrayAdapter $cachePool;
     private TagAwareAdapter $cache;
 
+    #[\Override]
+    protected function setUp(): void
+    {
+        $this->cachePool = new ArrayAdapter();
+        $this->cache = new TagAwareAdapter($this->cachePool, new ArrayAdapter());
+    }
+
     #[Test]
     public function modifyPatch(): void
     {
@@ -183,9 +190,6 @@ final class ModifyAlbumApiServiceTest extends TestCase
             )
             ->willReturn($response)
         ;
-
-        $this->cachePool = new ArrayAdapter();
-        $this->cache = new TagAwareAdapter($this->cachePool, new ArrayAdapter());
 
         return new ModifyAlbumApiService(
             $logger,

@@ -28,6 +28,13 @@ final class AdminActionApiServiceTest extends TestCase
     private ArrayAdapter $cachePool;
     private TagAwareAdapter $cache;
 
+    #[\Override]
+    protected function setUp(): void
+    {
+        $this->cachePool = new ArrayAdapter();
+        $this->cache = new TagAwareAdapter($this->cachePool, new ArrayAdapter());
+    }
+
     #[Test]
     public function update(): void
     {
@@ -117,9 +124,6 @@ final class AdminActionApiServiceTest extends TestCase
             ->willThrowException($failure ?? new TransportException('Network error'))
         ;
 
-        $this->cachePool = new ArrayAdapter();
-        $this->cache = new TagAwareAdapter($this->cachePool, new ArrayAdapter());
-
         return new AdminActionApiService(
             $logger,
             $client,
@@ -193,9 +197,6 @@ final class AdminActionApiServiceTest extends TestCase
             )
             ->willReturn($response)
         ;
-
-        $this->cachePool = new ArrayAdapter();
-        $this->cache = new TagAwareAdapter($this->cachePool, new ArrayAdapter());
 
         return new AdminActionApiService(
             $logger,

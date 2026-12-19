@@ -24,6 +24,13 @@ final class GetPokemonsApiServiceTest extends TestCase
     private ArrayAdapter $cachePool;
     private TagAwareAdapter $cache;
 
+    #[\Override]
+    protected function setUp(): void
+    {
+        $this->cachePool = new ArrayAdapter();
+        $this->cache = new TagAwareAdapter($this->cachePool, new ArrayAdapter());
+    }
+
     #[Test]
     #[DataProvider('providerGet')]
     public function get(
@@ -202,9 +209,6 @@ final class GetPokemonsApiServiceTest extends TestCase
             )
             ->willReturn($response)
         ;
-
-        $this->cachePool = new ArrayAdapter();
-        $this->cache = new TagAwareAdapter($this->cachePool, new ArrayAdapter());
 
         return new GetPokemonsApiService(
             $logger,
