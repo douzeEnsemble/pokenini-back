@@ -21,6 +21,8 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * @internal
+ *
+ * @SuppressWarnings("PHPMD.CouplingBetweenObjects")
  */
 #[CoversClass(AdminActionApiService::class)]
 final class AdminActionApiServiceTest extends TestCase
@@ -28,6 +30,7 @@ final class AdminActionApiServiceTest extends TestCase
     private ArrayAdapter $cachePool;
     private TagAwareAdapter $cache;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->cachePool = new ArrayAdapter();
