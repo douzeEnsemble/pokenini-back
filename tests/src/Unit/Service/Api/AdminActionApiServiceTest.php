@@ -28,7 +28,6 @@ final class AdminActionApiServiceTest extends TestCase
     private ArrayAdapter $cachePool;
     private TagAwareAdapter $cache;
 
-    #[\Override]
     protected function setUp(): void
     {
         $this->cachePool = new ArrayAdapter();
